@@ -1,19 +1,31 @@
-# Kinolark API Examples
+# Kinolark — Team-Tier Pricing for Seedance 2.5 & 2.0 Video API
 
-Official quickstart examples for **[Kinolark](https://kinolark.com)** — Seedance 2.5 / 2.0 video generation (with native audio & multi-asset references) and AI image generation API.
+**Get enterprise / team-tier Seedance video API rates — up to 60% below official list prices — with pay-as-you-go billing and zero monthly commitment.**
 
-- **Website & Studio:** https://kinolark.com
-- **API Documentation:** https://kinolark.com/docs.html
-- **Pricing:** https://kinolark.com/pricing.html (pay as you go, from $0.036/sec)
-- **Live System Status:** https://kinolark.com/status.html
-- **Security & Trust:** https://kinolark.com/security.html
+- **Website & Web Studio:** https://kinolark.com
+- **Live Pricing Table:** https://kinolark.com/pricing.html
+- **API Docs:** https://kinolark.com/docs.html
+- **System Status:** https://kinolark.com/status.html
+- **Security & Privacy:** https://kinolark.com/security.html
 - **Support:** support@kinolark.com
 
 ---
 
-## Drop-in BytePlus ModelArk Compatibility (`/api/v3`)
+## Why Is Kinolark Up to 60% Cheaper?
 
-Already using BytePlus ModelArk? Switch to Kinolark by changing **two lines** — your base URL and API key:
+Solo developers and lean teams normally pay full retail API rates or face steep enterprise minimums. **Kinolark pools high-volume team-tier capacity and passes the wholesale savings directly to you:**
+
+- **Team-tier per-second rates:** Seedance 2.0 Mini from **$0.022/s**, Seedance 2.0 Fast from **$0.036/s**, Seedance 2.5 Flash 720p at **$0.055/s**, Seedance 2.0 Pro 720p at **$0.097/s** (vs $0.20/s standard retail).
+- **Zero monthly minimums:** Pure pay-as-you-go credits that **never expire** (plus up to **+50% bonus credits** on volume top-ups).
+- **Same low price on Web & API:** Test prompts in the browser studio, then ship straight to production via API.
+- **Auto-refund on failures:** Failed jobs automatically return frozen credits to your balance.
+- **Zero model training:** Your prompts, reference media, and generated videos are never used to train models.
+
+---
+
+## 2-Line Drop-in Switch from BytePlus ModelArk (`/api/v3`)
+
+Already integrated with BytePlus ModelArk? Keep your existing payload — just swap the **base URL** and **API key**:
 
 ```python
 import os
@@ -28,7 +40,7 @@ headers = {
     "Content-Type": "application/json",
 }
 
-# 1. Create a Seedance 2.5 video generation task
+# 1. Create a Seedance 2.5 video generation task (native audio supported)
 resp = requests.post(
     f"{API_BASE}/contents/generations/tasks",
     headers=headers,
@@ -37,7 +49,7 @@ resp = requests.post(
         "content": [
             {
                 "type": "text",
-                "text": "A cinematic tracking shot of rain falling over neon-lit Tokyo streets at dusk, shallow depth of field, ambient rain audio --duration 5 --ratio 16:9",
+                "text": "Cinematic tracking shot of rain falling over neon-lit city streets at dusk, shallow depth of field, ambient rain audio --duration 5 --ratio 16:9",
             }
         ],
     },
@@ -142,10 +154,4 @@ curl -sS "https://api.kinolark.com/api/v3/contents/generations/tasks/<TASK_ID>" 
 
 ---
 
-## Why Developers Use Kinolark
-
-- **Same Price on Web & API:** Pay-as-you-go per second, paid credits never expire.
-- **Automatic Refund on Failure:** Failed jobs automatically return frozen credits to your balance.
-- **Zero Model Training:** Prompts, reference assets, and outputs are never used to train models.
-
-*Kinolark is an independent API platform and is not affiliated with or endorsed by ByteDance or BytePlus.*
+*Note: This repository contains public client integration examples only. Kinolark is an independent API service provider and is not affiliated with or endorsed by ByteDance or BytePlus.*
