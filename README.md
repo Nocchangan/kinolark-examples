@@ -1,24 +1,27 @@
-# Kinolark — 44 AI Video & Image Models in One API (Team-Tier Pricing)
+# Kinolark — Reliable High-Volume Upstream API for 44 AI Video & Image Models
 
-**Access 26 Video models & 18 Image models — Seedance 2.6 / 2.5 / 2.0, HappyWan, MAGI-2, GPT Image 2.6 / 2.5, Nano Banana Pro / 3.0 / 2.1, and Seedream 5.5 — at enterprise / team-tier pooled rates (up to 60% off official retail) with pay-as-you-go billing and zero monthly minimums.**
+**Built as a rock-solid, volume-ready upstream infrastructure partner for AI startups, SaaS apps, and production studios.**
+
+Access **26 Video models & 18 Image models** — **Seedance 2.6 / 2.5 / 2.0, HappyWan, MAGI-2, GPT Image 2.6 / 2.5, Nano Banana Pro / 3.0 / 2.1, and Seedream 5.5** — through one dependable endpoint with **high concurrency, pooled team-tier volume pricing (up to 60% off retail), and zero monthly lock-in**.
 
 - **Website & Web Studio:** https://kinolark.com
 - **Full Pricing Table:** https://kinolark.com/pricing.html
 - **API Docs:** https://kinolark.com/docs.html
 - **Live System Status:** https://kinolark.com/status.html
-- **Security & Privacy:** https://kinolark.com/security.html
-- **Support:** support@kinolark.com
+- **Security & Trust:** https://kinolark.com/security.html
+- **Enterprise & High-Volume Support:** support@kinolark.com
 
 ---
 
-## Why Is Kinolark Up to 60% Cheaper?
+## Why Startups & Production Teams Choose Kinolark as Their Upstream Provider
 
-Solo developers and small teams normally pay retail API rates or get locked behind steep enterprise minimums. **Kinolark pools high-volume team-tier capacity across all major video & image models and passes the wholesale rate directly to you:**
+Running a commercial AI video/image product requires **two things**: rock-solid uptime under load and unit economics that actually scale.
 
-- **One API key, 44 models:** Switch between Seedance 2.6/2.5/2.0, HappyWan, MAGI-2, GPT Image, Nano Banana, and Seedream without juggling 6 accounts.
-- **Pay-as-you-go, zero monthly fees:** Paid credits **never expire** (plus up to **+50% bonus credits** on volume top-ups).
-- **Auto-refund on failure:** Failed jobs automatically return reserved credits to your balance.
-- **Zero model training:** Prompts, uploaded references, and outputs are never used to train models.
+- **Built for High-Volume Production:** Multi-node pooled upstream capacity engineered for sustained throughput, high concurrency, and consistent completion rates — no fragile single-account bottlenecks.
+- **Volume & Team-Tier Unit Economics:** We operate on pooled enterprise/team-tier volume capacity and pass wholesale pricing directly to builders — up to **60% below standard retail rates**, plus up to **+50% bonus credits** on volume top-ups.
+- **Scale Concurrency On Demand:** Start pay-as-you-go with zero monthly minimums, and expand dedicated concurrency slots instantly as your user traffic grows (contact `support@kinolark.com` for custom enterprise throughput).
+- **One Unified API Key, 44 Models:** Route across Seedance 2.6/2.5/2.0, HappyWan, MAGI-2, GPT Image 2.6/2.5, Nano Banana Pro/3.0, and Seedream 5.5 from one ledger — paid credits **never expire**.
+- **Production Safety Guarantees:** Automatic credit refunds on any failed task, webhook callbacks (`callback_url`), TLS 1.3 transport security, and strict **zero training on customer data**.
 
 ---
 
@@ -44,13 +47,13 @@ Solo developers and small teams normally pay retail API rates or get locked behi
 | **Nano Banana 2.1 & 3.0** | 1K · 2K · 4K | up to 10 refs | from **$0.060 / image** |
 | **Nano Banana Pro** | 1K · 2K · 4K | up to 10 refs | from **$0.133 / image** |
 
-*(See live per-endpoint pricing anytime at https://kinolark.com/pricing.html or via `GET https://kinolark.com/v1/billing/config`.)*
+*(Live catalog & pricing endpoint: `GET https://kinolark.com/v1/billing/config` · Full pricing: https://kinolark.com/pricing.html)*
 
 ---
 
-## Quickstart 1: Video Generation (2-Line BytePlus ModelArk `/api/v3` Switch)
+## Quickstart 1: Video Generation (2-Line BytePlus ModelArk `/api/v3` Drop-in)
 
-Already using BytePlus ModelArk? Swap your **base URL** and **API key**:
+Already integrated with BytePlus ModelArk? Keep your existing pipeline — swap **2 lines** (base URL + API key):
 
 ```python
 import os, time, requests
@@ -59,7 +62,6 @@ API_BASE = "https://api.kinolark.com/api/v3"
 API_KEY = os.environ["KINOLARK_API_KEY"]
 HEADERS = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
 
-# Works with Seedance 2.6 / 2.5 / 2.0, HappyWan, and MAGI-2
 resp = requests.post(
     f"{API_BASE}/contents/generations/tasks",
     headers=HEADERS,
@@ -103,7 +105,7 @@ curl -sS -X POST "https://api.kinolark.com/v1/images/generations" \
 
 ---
 
-## Quickstart 3: Native Video API (`/v1/videos`, Webhook Optional)
+## Quickstart 3: Production Native Video API (`/v1/videos`, Webhook Ready)
 
 ```javascript
 const API_KEY = process.env.KINOLARK_API_KEY;
@@ -119,6 +121,7 @@ const res = await fetch("https://api.kinolark.com/v1/videos", {
     prompt: "Golden hour aerial shot gliding over misty coastal cliffs, cinematic film look",
     duration: 5,
     aspect_ratio: "16:9",
+    callback_url: "https://your-app.com/webhooks/kinolark",
   }),
 });
 const task = await res.json();
@@ -127,4 +130,8 @@ console.log("Submitted task:", task);
 
 ---
 
-*Note: This repository contains public client integration examples only (zero server code or user data). Kinolark is an independent API platform and is not affiliated with or endorsed by ByteDance, BytePlus, OpenAI, or Google.*
+## Need Dedicated Enterprise Volume or Custom Concurrency?
+
+Building a high-traffic video app, agency pipeline, or commercial platform? Reach out to **support@kinolark.com** — our team responds within 24 hours with dedicated concurrency tiers and volume credit bonuses.
+
+*Note: This repository contains public client integration examples only (zero server code or user data). Kinolark is an independent API infrastructure provider and is not affiliated with or endorsed by ByteDance, BytePlus, OpenAI, or Google.*
